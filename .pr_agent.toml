@@ -31,9 +31,10 @@ max_model_tokens = 256000
 reasoning_effort = "xhigh"
 # gpt-6* models reject the temperature PR-Agent would otherwise send.
 no_temperature_models = ["gpt-6.1-sol"]
-# Per HTTP attempt, under the proxy's 300s request timeout. On a timeout, go
-# straight to the fallback instead of retrying.
-ai_timeout = 280
+# Per HTTP attempt, under the proxy's 900s Cloud Run request timeout
+# (litellm-proxy#74). Large diffs at xhigh take over 5 minutes. On a timeout,
+# go straight to the fallback instead of retrying.
+ai_timeout = 870
 retry_same_model_on_timeout = false
 num_retries = 0
 
