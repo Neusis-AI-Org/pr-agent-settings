@@ -21,11 +21,13 @@ model = "gpt-6-astra"
 # The "openai/" prefix is required: PR-Agent only adds it for gpt-5* and
 # gpt-6-astra, and a bare id fails before reaching the proxy.
 fallback_models = ["openai/gpt-6.1-sol"]
-# gpt-6.1-sol is not in PR-Agent's token table (272k window).
-custom_model_max_tokens = 272000
-# Tuned down from the models' 272k window to cap per-PR cost (model tokens +
-# Model Armor per-request billing). A repo with large PRs can raise this locally.
-max_model_tokens = 256000
+# gpt-6.1-sol is not in PR-Agent's token table; the proxy serves it at 500k
+# (litellm-proxy ADR-0024).
+custom_model_max_tokens = 500000
+# Both models are served at 500k input (litellm-proxy ADR-0024 and ADR-0025).
+# 490k leaves a 2% margin for PR-Agent's token estimate. Prompts above 272k
+# bill at the long-context rate (2x input), so very large PRs cost more.
+max_model_tokens = 490000
 # Highest effort the proxy passes through ("max" is dropped). Applies to
 # gpt-6-astra; the fallback runs at the backend default.
 reasoning_effort = "xhigh"
