@@ -14,25 +14,27 @@
 # no effect on repos without one.
 
 [config]
-# gpt-6-astra is the proxy's flagship (litellm-proxy ADR-0020); gpt-6.1-sol is
-# the fallback since the proxy retired the gpt-5.6-* models (litellm-proxy
-# ADR-0022). Both route via OPENAI__API_BASE to the Neusis LiteLLM proxy.
-model = "gpt-6-astra"
-# The "openai/" prefix is required: PR-Agent only adds it for gpt-5* and
+# gpt-6.2-astra reviews: 20% cheaper per token than gpt-6-astra and at least as
+# strong (litellm-proxy ADR-0024). gpt-6.2-sol, Codex's default model, is the
+# fallback. Both route via OPENAI__API_BASE to the Neusis LiteLLM proxy.
+# The "openai/" prefix is required: PR-Agent 0.47 only adds it for gpt-5* and
 # gpt-6-astra, and a bare id fails before reaching the proxy.
-fallback_models = ["openai/gpt-6.1-sol"]
-# gpt-6.1-sol is not in PR-Agent's token table; the proxy serves it at 500k
-# (litellm-proxy ADR-0024).
+model = "openai/gpt-6.2-astra"
+fallback_models = ["openai/gpt-6.2-sol"]
+# Neither model is in PR-Agent 0.47's token table; the proxy serves both at
+# 500k (litellm-proxy ADR-0024 and ADR-0025).
 custom_model_max_tokens = 500000
-# Both models are served at 500k input (litellm-proxy ADR-0024 and ADR-0025).
 # 490k leaves a 2% margin for PR-Agent's token estimate. Prompts above 272k
 # bill at the long-context rate (2x input), so very large PRs cost more.
 max_model_tokens = 490000
-# Highest effort the proxy passes through ("max" is dropped). Applies to
-# gpt-6-astra; the fallback runs at the backend default.
+# Highest effort the proxy passes through ("max" is dropped). PR-Agent 0.47
+# sends it only to models it knows or that are listed here, so it reaches
+# gpt-6.2-astra; the fallback is not listed and runs at the backend default,
+# fast enough to finish when the main model timed out.
 reasoning_effort = "xhigh"
+additional_reasoning_effort_models = ["gpt-6.2-astra"]
 # gpt-6* models reject the temperature PR-Agent would otherwise send.
-no_temperature_models = ["gpt-6.1-sol"]
+no_temperature_models = ["gpt-6.2-astra", "gpt-6.2-sol"]
 # Per HTTP attempt, under the proxy's 900s Cloud Run request timeout
 # (litellm-proxy#74). Large diffs at xhigh take over 5 minutes. On a timeout,
 # go straight to the fallback instead of retrying.
