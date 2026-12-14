@@ -40,6 +40,12 @@ ai_timeout = 870
 retry_same_model_on_timeout = false
 num_retries = 0
 
+[pr_reviewer]
+# Up to 6 findings per review (PR-Agent 0.47 defaults to 3, newer releases to
+# 6), so large PRs need fewer /review rounds. A review that reports as many
+# findings as this cap cannot mark earlier findings resolved.
+num_max_findings = 6
+
 [github_action_config]
 auto_review = true
 auto_describe = true
