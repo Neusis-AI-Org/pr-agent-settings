@@ -27,11 +27,12 @@ custom_model_max_tokens = 500000
 # 490k leaves a 2% margin for PR-Agent's token estimate. Prompts above 272k
 # bill at the long-context rate (2x input), so very large PRs cost more.
 max_model_tokens = 490000
-# Highest effort the proxy passes through ("max" is dropped). PR-Agent 0.47
-# sends it only to models it knows or that are listed here, so it reaches
-# gpt-6.2-astra; the fallback is not listed and runs at the backend default,
-# fast enough to finish when the main model timed out.
-reasoning_effort = "xhigh"
+# PR-Agent 0.47 sends this only to models it knows or that are listed here, so
+# it reaches gpt-6.2-astra; the fallback is not listed and runs at the backend
+# default, fast enough to finish when the main model timed out. Not "xhigh":
+# PR-Agent's bundled LiteLLM (1.103.0) allows xhigh only for models its table
+# marks as supporting it, and it has no gpt-6.2-astra entry.
+reasoning_effort = "high"
 additional_reasoning_effort_models = ["gpt-6.2-astra"]
 # gpt-6* models reject the temperature PR-Agent would otherwise send.
 no_temperature_models = ["gpt-6.2-astra", "gpt-6.2-sol"]
