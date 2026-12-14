@@ -45,10 +45,9 @@ num_retries = 0
 # No temporary "Preparing review..." comment while a command runs: the eyes
 # reaction on the command (reaction_on_start, default "eyes") already says so.
 publish_output_progress = false
-# When the command ends, its comment shows how. In PR-Agent 0.47 an outcome
-# reaction replaces the eyes rather than joining it.
-reaction_on_success = "rocket"
-reaction_on_failure = "confused"
+# reaction_on_success / reaction_on_failure are left unset: in PR-Agent 0.47
+# only the GitHub App applies them, not the Action. Repositories that run the
+# Action add the outcome reaction in their own workflow.
 
 [pr_reviewer]
 # Up to 6 findings per review (PR-Agent 0.47 defaults to 3, newer releases to
