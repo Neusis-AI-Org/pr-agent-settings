@@ -42,6 +42,13 @@ no_temperature_models = ["gpt-6.2-astra", "gpt-6.2-sol"]
 ai_timeout = 870
 retry_same_model_on_timeout = false
 num_retries = 0
+# No temporary "Preparing review..." comment while a command runs: the eyes
+# reaction on the command (reaction_on_start, default "eyes") already says so.
+publish_output_progress = false
+# When the command ends, its comment shows how. In PR-Agent 0.47 an outcome
+# reaction replaces the eyes rather than joining it.
+reaction_on_success = "rocket"
+reaction_on_failure = "confused"
 
 [pr_reviewer]
 # Up to 6 findings per review (PR-Agent 0.47 defaults to 3, newer releases to
