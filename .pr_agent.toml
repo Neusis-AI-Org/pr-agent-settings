@@ -54,6 +54,14 @@ publish_output_progress = false
 # 6), so large PRs need fewer /review rounds. A review that reports as many
 # findings as this cap cannot mark earlier findings resolved.
 num_max_findings = 6
+# /review does not read PR comments, so a reply to a finding never reaches the
+# model and the finding comes back on the next round. Maintainers record
+# accepted items in the PR description instead, which the model does read.
+extra_instructions = """\
+Report only defects that have a concrete, reachable failure scenario in the changed code.
+If the PR description has a section named "Known limits", "Deliberate differences" or "Decisions", treat every item listed there as accepted by the maintainers: do not report it again, or a variant of it, unless the diff contradicts what that section says.
+Do not report problems in generated files.
+"""
 
 [ignore]
 # Generated files that hold nothing to review and use up the token budget.
